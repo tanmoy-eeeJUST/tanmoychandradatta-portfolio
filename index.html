@@ -12,10 +12,10 @@
   <meta property="og:url" content="https://tanmoy-eeejust.github.io/tanmoychandradatta-portfolio/">
   <meta property="og:type" content="website">
 
-  <!-- Non-blocking optional Google Fonts (falls back cleanly to system serif/sans) -->
+  <!-- Non-blocking metric-compatible fallback font (Tinos) for devices without Times New Roman -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
 
   <style>
     /* =====================================================================
@@ -27,9 +27,9 @@
       --surface-alt: #f1f5f9;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
+      --text: #000000;
+      --text-muted: #000000;
+      --text-subtle: #000000;
       --accent: #1d4ed8;
       --accent-bright: #2563eb;
       --accent-hover: #1e40af;
@@ -55,8 +55,8 @@
       --radius-lg: 18px;
       --radius: 14px;
       --radius-sm: 10px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Times New Roman', Times, 'Tinos', Georgia, serif;
+      --font-serif: 'Times New Roman', Times, 'Tinos', Georgia, serif;
     }
 
     html.dark {
@@ -99,6 +99,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.62;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
@@ -110,7 +113,7 @@
 
     .container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -199,7 +202,7 @@
     .tb-btn-logout:hover { background: #881337; }
 
     /* =====================================================================
-       SINGLE-LINE STICKY GLASSMORPHIC NAVBAR (BREAKPOINT: 1100px)
+       SINGLE-LINE STICKY GLASSMORPHIC NAVBAR (BREAKPOINT: 1120px)
        ===================================================================== */
     .site-header {
       position: sticky;
@@ -247,9 +250,9 @@
     }
     .brand-text-sub {
       display: block;
-      font-size: 10.5px;
+      font-size: 11.5px;
       color: var(--text-subtle);
-      font-weight: 500;
+      font-weight: 400;
       white-space: nowrap;
     }
 
@@ -261,10 +264,10 @@
       overflow: hidden;
     }
     .nav-links a {
-      padding: 6px 9px;
+      padding: 6px 8px;
       border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 400;
       color: var(--text-muted);
       white-space: nowrap;
       transition: background 0.15s, color 0.15s;
@@ -313,13 +316,18 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: 9px;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 15px;
+      font-weight: 400;
       color: var(--text-muted);
     }
-    .mobile-menu a:hover { background: var(--surface-alt); color: var(--accent); }
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
 
-    @media (min-width: 1101px) {
+    @media (min-width: 1120px) {
       .nav-links { display: flex; }
       #mobile-menu-btn { display: none; }
       #mobile-menu { display: none !important; }
@@ -328,11 +336,22 @@
     /* =====================================================================
        SECTIONS & HEADINGS
        ===================================================================== */
-    main section {
-      padding: 50px 0;
+    main { flex: 1 0 auto; }
+    main > section {
+      display: none;
+      padding: 44px 0 56px;
       scroll-margin-top: 82px;
+      animation: pageFadeIn 0.22s ease;
     }
+    main > section.page-active {
+      display: block;
+    }
+    main > .divider { display: none; }
     .divider { border: none; border-top: 1px solid var(--border); }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .section-head {
       display: flex;
@@ -354,15 +373,17 @@
     }
     .section-title {
       font-family: var(--font-serif);
-      font-size: 27px;
+      font-size: 28px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0;
       line-height: 1.2;
     }
     .section-subtitle {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-subtle);
       margin-top: 4px;
+      text-align: justify;
+      text-justify: inter-word;
     }
 
     .tint-blue { background: var(--accent-soft); color: var(--accent-bright); }
@@ -440,14 +461,13 @@
       box-shadow: var(--shadow-sm);
     }
     .avatar-hint-pill svg { color: var(--accent-bright); }
-    .avatar-hint-pill code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: var(--text-muted); }
 
     .profile-meta {
       margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--text-muted);
       width: 100%;
     }
@@ -461,6 +481,7 @@
     @media (min-width: 860px) { .meta-row { justify-content: flex-start; } }
     .meta-row svg { width: 16px; height: 16px; margin-top: 2px; color: var(--accent-bright); }
 
+    /* ALWAYS-COLORED AUTHENTIC BRAND SOCIAL ICONS */
     .social-icon-row {
       display: flex;
       flex-wrap: wrap;
@@ -475,20 +496,36 @@
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--brand-color, var(--accent-bright));
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    @supports (background: color-mix(in srgb, red 10%, white)) {
+      .social-icon-btn {
+        background: color-mix(in srgb, var(--brand-color, #2563eb) 8%, var(--surface));
+        border-color: color-mix(in srgb, var(--brand-color, #2563eb) 30%, var(--border));
+      }
     }
     .social-icon-btn:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
-      color: var(--hover-color, var(--accent-bright));
-      border-color: var(--hover-color, var(--accent-bright));
+      border-color: var(--brand-color, var(--accent-bright));
     }
-    html.dark .social-icon-btn.platform-github:hover { color: #f8fafc; border-color: #94a3b8; }
+    @supports (background: color-mix(in srgb, red 10%, white)) {
+      .social-icon-btn:hover {
+        background: color-mix(in srgb, var(--brand-color, #2563eb) 14%, var(--surface));
+      }
+    }
+    html.dark .social-icon-btn.platform-linkedin { --brand-color: #3b9eff; }
+    html.dark .social-icon-btn.platform-researchgate { --brand-color: #00e0c6; }
+    html.dark .social-icon-btn.platform-github { --brand-color: #f8fafc; }
+    html.dark .social-icon-btn.platform-orcid { --brand-color: #a6ce39; }
+    html.dark .social-icon-btn.platform-ieee { --brand-color: #38bdf8; }
+    html.dark .social-icon-btn.platform-x { --brand-color: #f8fafc; }
+    html.dark .social-icon-btn.platform-website { --brand-color: #60a5fa; }
 
     .status-pill {
       display: inline-flex;
@@ -499,8 +536,8 @@
       background: var(--emerald-soft);
       border: 1px solid var(--emerald-border);
       color: var(--emerald);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       margin-bottom: 14px;
     }
     .hero-name {
@@ -508,24 +545,31 @@
       font-size: 38px;
       font-weight: 700;
       line-height: 1.12;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
     @media (min-width: 640px) { .hero-name { font-size: 46px; } }
     .hero-role {
-      font-size: 17.5px;
-      font-weight: 500;
+      font-size: 18.5px;
+      font-weight: 400;
       color: var(--accent-bright);
       margin-top: 10px;
       line-height: 1.45;
     }
     .hero-bio {
       margin-top: 16px;
-      font-size: 15px;
+      font-size: 16.5px;
       color: var(--text-muted);
-      line-height: 1.72;
+      line-height: 1.65;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
     }
-    .hero-bio p + p { margin-top: 11px; }
-    .hero-bio strong { color: var(--text); font-weight: 600; }
+    .hero-bio p {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+    .hero-bio p + p { margin-top: 12px; }
+    .hero-bio strong { color: var(--text); font-weight: 700; }
 
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .btn {
@@ -535,8 +579,8 @@
       gap: 8px;
       padding: 11px 20px;
       border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       transition: all 0.15s ease;
     }
     .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none !important; }
@@ -603,8 +647,8 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .stat-value { font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--text); }
-    .stat-label { font-size: 12px; color: var(--text-subtle); margin-top: 3px; line-height: 1.35; }
+    .stat-value { font-size: 16.5px; font-weight: 700; line-height: 1.25; color: var(--text); }
+    .stat-label { font-size: 13px; color: var(--text-subtle); margin-top: 3px; line-height: 1.35; }
 
     /* =====================================================================
        CARDS, GRIDS, TIMELINE & BADGES
@@ -639,8 +683,16 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .card-title { font-family: var(--font-serif); font-size: 18px; font-weight: 700; line-height: 1.3; }
-    .card-desc { font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.65; }
+    .card-title { font-family: var(--font-serif); font-size: 19px; font-weight: 700; line-height: 1.3; }
+    .card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.62;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
+    }
 
     .badge {
       display: inline-flex;
@@ -648,15 +700,15 @@
       gap: 5px;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       border: 1px solid transparent;
     }
     .badge-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
     .badge-green { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
     .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
     .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
-    .badge-dark { background: #0f172a; color: #ffffff; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .badge-dark { background: #0f172a; color: #ffffff; font-family: var(--font-serif); }
     html.dark .badge-dark { background: #334155; }
 
     .timeline {
@@ -686,9 +738,12 @@
       border-radius: 10px;
       background: var(--surface-alt);
       border-left: 3px solid var(--accent-bright);
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.58;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
     }
 
     /* Filter Tabs & Search */
@@ -704,8 +759,8 @@
     .filter-tab {
       padding: 7px 13px;
       border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       background: var(--surface);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -742,7 +797,15 @@
     .search-input:focus { border-color: var(--accent-bright); }
 
     .pub-list { display: flex; flex-direction: column; gap: 14px; }
-    .pub-authors { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+    .pub-authors {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.55;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
+    }
     .pub-authors strong {
       color: var(--text);
       font-weight: 700;
@@ -750,7 +813,16 @@
       text-decoration-color: var(--accent-bright);
       text-underline-offset: 2px;
     }
-    .pub-venue { font-size: 13.5px; font-style: italic; color: var(--text-subtle); margin-top: 4px; }
+    .pub-venue {
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--text-subtle);
+      margin-top: 4px;
+      line-height: 1.5;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: break-word;
+    }
     .pub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .mini-btn {
       display: inline-flex;
@@ -758,8 +830,8 @@
       gap: 6px;
       padding: 6px 11px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       background: var(--surface-alt);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -769,12 +841,169 @@
     .mini-btn-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
     .mini-btn-copied { background: var(--emerald-soft) !important; color: var(--emerald) !important; border-color: var(--emerald-border) !important; }
 
+    /* =====================================================================
+       CERTIFICATES GALLERY & CATEGORY SECTIONS
+       ===================================================================== */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 700px) { .cert-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .cert-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 13px;
+    }
+    .cert-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+    .cert-thumb:hover img { transform: scale(1.03); }
+    .cert-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .cert-thumb:hover .cert-thumb-overlay { opacity: 1; }
+    .cert-thumb-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--text-subtle);
+      font-size: 12px;
+      text-align: center;
+      padding: 12px;
+    }
+    .cert-cat-group { margin-top: 26px; }
+    .cert-cat-group:first-child { margin-top: 0; }
+    .cert-cat-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cert-cat-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .cert-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .cert-card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cert-preview-box {
+      width: 100%;
+      max-height: 220px;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .cert-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .cert-cat-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 540px) {
+      .cert-cat-row { grid-template-columns: 1fr auto; }
+      .cert-cat-row .badge { display: none; }
+    }
+
+    /* Lightbox Modal for Full-Size Certificate Preview */
+    .lightbox-box {
+      max-width: 960px;
+      width: 100%;
+    }
+    .lightbox-img-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      max-height: 68vh;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 64vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .tag {
       padding: 4px 10px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 400;
       background: var(--surface-alt);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -786,7 +1015,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      font-size: 14px;
+      font-size: 15px;
       padding-bottom: 11px;
       border-bottom: 1px dashed var(--border);
     }
@@ -819,19 +1048,9 @@
       border-top: 1px solid var(--border);
       background: var(--surface);
       padding: 32px 0;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-subtle);
     }
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    @media (min-width: 768px) {
-      .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
-    .footer-links a:hover { color: var(--accent-bright); }
 
     /* =====================================================================
        INLINE EDIT CONTROLS & FLOATING EDIT BUTTON
@@ -850,6 +1069,19 @@
     .btn-del { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
     .btn-add { padding: 7px 12px; border-radius: 9px; font-size: 12px; background: #059669; color: #ffffff; }
     .btn-add:hover { background: #047857; }
+    .btn-secondary-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary-sm:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
 
     .floating-edit-btn {
       position: fixed;
@@ -1066,13 +1298,14 @@
       </a>
 
       <nav id="desktop-nav" class="nav-links" aria-label="Main navigation">
-        <a href="#about" class="active">About</a>
+        <a href="#about" class="active">Home</a>
         <a href="#research">Research</a>
-        <a href="#education">Education &amp; Experience</a>
+        <a href="#education">Education</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
-        <a href="#honors">Honors &amp; Service</a>
-        <a href="#references">References &amp; Recs</a>
+        <a href="#honors">Honors</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#references">References</a>
         <a href="#news">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
           <span>News</span>
@@ -1087,12 +1320,13 @@
     </div>
 
     <div id="mobile-menu" class="mobile-menu hidden">
-      <a href="#about">About</a>
+      <a href="#about" class="active">Home</a>
       <a href="#research">Research</a>
       <a href="#education">Education &amp; Experience</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#honors">Honors &amp; Service</a>
+      <a href="#certificates">Certificates</a>
       <a href="#references">References &amp; Recs</a>
       <a href="#news">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
@@ -1104,7 +1338,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="container">
-    <section id="about"></section>
+    <section id="about" class="page-active"></section>
     <hr class="divider">
     <section id="research"></section>
     <hr class="divider">
@@ -1116,28 +1350,30 @@
     <hr class="divider">
     <section id="honors"></section>
     <hr class="divider">
+    <section id="certificates"></section>
+    <hr class="divider">
     <section id="references"></section>
     <hr class="divider">
     <section id="news"></section>
   </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container" style="text-align:center;">
-    <p id="footer-copy" title="Double-click for owner login" style="user-select:none; font-weight:600; color:var(--text);">
-      <span id="footer-name">Tanmoy Chandra Datta</span> • Academic Portfolio
-    </p>
-    <a id="footer-email" class="hidden"></a>
-    <span id="footer-slug" class="hidden"></span>
-  </div>
-</footer>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="text-align:center;">
+      <p id="footer-copy" title="Double-click for owner login" style="user-select:none; font-weight:600; color:var(--text);">
+        <span id="footer-name">Tanmoy Chandra Datta</span> • Academic Portfolio
+      </p>
+      <a id="footer-email" class="hidden"></a>
+      <span id="footer-slug" class="hidden"></span>
+    </div>
+  </footer>
 
   <!-- FLOATING EDIT SITE BUTTON (HIDDEN FOR PUBLIC VISITORS) -->
   <button id="floating-edit-btn" type="button" class="floating-edit-btn hidden"></button>
 
   <!-- UNIVERSAL MODAL -->
   <div id="modal-backdrop" class="modal-backdrop hidden">
-    <div class="modal-box">
+    <div id="modal-box" class="modal-box">
       <div class="modal-header">
         <h3 id="modal-title"></h3>
         <button id="modal-close" type="button" class="icon-btn" aria-label="Close modal"></button>
@@ -1251,6 +1487,13 @@
     { "id": "ld2", "title": "Founding Secretary, IEEE Student Branch, JUST", "subtitle": "", "year": "2022–2023" },
     { "id": "ld3", "title": "General Member, BD Save Earth Organization, JUST", "subtitle": "", "year": "2022–2024" }
   ],
+  "certificateCategories": [
+    { "id": "cat_conference", "name": "Conference" },
+    { "id": "cat_training", "name": "Training" },
+    { "id": "cat_workshop", "name": "Workshop" },
+    { "id": "cat_award", "name": "Award" }
+  ],
+  "certificates": [],
   "references": [
     { "id": "rf1", "initials": "MM", "tint": "tint-blue", "name": "Dr. Md. Moznuzzaman", "title": "Head, MyoNeuro Intelligence Lab (MNIL); Associate Professor", "institution": "Dept. of Electrical & Electronic Engineering, Jashore University of Science & Technology, Jashore-7408, Bangladesh", "email": "m.moznuzzaman@just.edu.bd" },
     { "id": "rf2", "initials": "MH", "tint": "tint-emerald", "name": "Dr. Md. Mededi Hasan", "title": "Co-Supervisor & Assistant Professor (Nov 2025 – Today)", "institution": "Dept. of Electrical & Electronic Engineering, Jashore University of Science & Technology, Jashore-7408, Bangladesh", "email": "mmhasan@just.edu.bd" }
@@ -1290,6 +1533,9 @@
       var pubFilter = 'all';
       var pubSearch = '';
       var newsFilter = 'All';
+      var certFilter = 'all';
+      // In-memory store for staged high-res certificate images awaiting GitHub upload
+      var pendingCertImages = {};
 
       // CRISP INLINE SVG ICON LIBRARY
       var ICONS = {
@@ -1303,6 +1549,7 @@
         graduationCap: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
         fileText: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>',
         award: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+        certificate: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h10"/><path d="M7 13h5"/><circle cx="16.5" cy="14" r="2.5"/><path d="m15.2 16.2-1 4.8 2.3-1.2 2.3 1.2-1-4.8"/></svg>',
         reviewSearch: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>',
         activity: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
         cpu: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>',
@@ -1312,6 +1559,7 @@
         code: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
         flask: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M10 9 4.5 19.5A2 2 0 0 0 6.2 22h11.6a2 2 0 0 0 1.7-2.5L14 9Z"/></svg>',
         search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        zoomIn: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
         copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
         check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
         external: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
@@ -1326,31 +1574,75 @@
         pencil: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
         trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
         plus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        arrowUp: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+        arrowDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
         download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
         uploadCloud: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>',
         lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
         link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
       };
 
-      // AUTHENTIC SOCIAL & ACADEMIC LOGOS
+      // AUTHENTIC ALWAYS-COLORED SOCIAL & ACADEMIC BRAND LOGOS
       var SOCIAL_LOGOS = {
-        website: { color: '#2563eb', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>' },
-        email: { color: '#ea4335', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>' },
-        linkedin: { color: '#0a66c2', svg: '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>' },
-        researchgate: { color: '#00ccbb', svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.367 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.821 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.57 3.57 0 0 0-.306-.533 3.49 3.49 0 0 0-.476-.575 3.168 3.168 0 0 0-.772-.525c-.31-.15-.74-.24-1.298-.24zM1.12 7.515v13.97h3.285v-5.736h1.356c.564 0 .995.106 1.293.318.298.212.567.64.805 1.284l1.55 4.134h3.588l-1.91-4.888c-.312-.813-.69-1.392-1.132-1.737-.312-.243-.705-.42-1.18-.53 1.073-.22 1.874-.694 2.404-1.422.53-.728.795-1.662.795-2.8 0-.89-.202-1.66-.605-2.31-.404-.65-.972-1.133-1.706-1.448-.734-.315-1.72-.472-2.96-.472H1.12zm3.285 2.54h2.502c.834 0 1.442.16 1.825.48.383.32.574.82.574 1.503 0 .67-.191 1.17-.574 1.498-.383.328-.991.492-1.825.492H4.405v-3.973z"/></svg>' },
-        scholar: { color: '#4285f4', svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 14.5L5.25 13.8V18l6.75 3.7 6.75-3.7v-4.2L12 17.5z"/></svg>' },
-        github: { color: '#111827', svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>' },
-        orcid: { color: '#a6ce39', svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>' },
-        ieee: { color: '#00629b', svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">IEEE</text></svg>' },
-        x: { color: '#0f172a', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' },
-        custom: { color: '#2563eb', svg: ICONS.link }
+        website: {
+          color: '#2563eb',
+          svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>'
+        },
+        email: {
+          color: '#ea4335',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+                 '<path fill="#4285F4" d="M2 7.5V18a2 2 0 0 0 2 2h2.5v-8.8L2 7.5z"/>' +
+                 '<path fill="#34A853" d="M17.5 11.2V20H20a2 2 0 0 0 2-2V7.5l-4.5 3.7z"/>' +
+                 '<path fill="#EA4335" d="M17.5 6.8L12 11 6.5 6.8v4.4L12 15.4l5.5-4.2V6.8z"/>' +
+                 '<path fill="#C5221F" d="M2 7.5l4.5 3.7V6.8L4.9 5.6A1.8 1.8 0 0 0 2 7.05V7.5z"/>' +
+                 '<path fill="#FBBC04" d="M22 7.5v-.45a1.8 1.8 0 0 0-2.9-1.45L17.5 6.8v4.4L22 7.5z"/>' +
+               '</svg>'
+        },
+        linkedin: {
+          color: '#0a66c2',
+          svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>'
+        },
+        researchgate: {
+          color: '#00b39c',
+          svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.123 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.03.084.086 0 .36 0 .62-.036.865-.038.244-.1.447-.147.606-.108.385-.348.664-.638.876-.29.212-.738.35-1.227.35-.545 0-.901-.15-1.21-.353-.306-.203-.517-.454-.67-.915a3.136 3.136 0 0 1-.147-.762 17.367 17.367 0 0 1-.034-.656c-.01-.26-.014-.572-.014-.939a26.401 26.403 0 0 1 .014-.938 15.821 15.821 0 0 1 .035-.656 3.19 3.19 0 0 1 .148-.76 1.89 1.89 0 0 1 .742-1.01c.344-.244.593-.352 1.137-.352.508 0 .815.096 1.144.303.33.207.528.492.764.925.047.094.111.118.198.07l1.044-.43c.075-.048.09-.115.042-.199a3.57 3.57 0 0 0-.306-.533 3.49 3.49 0 0 0-.476-.575 3.168 3.168 0 0 0-.772-.525c-.31-.15-.74-.24-1.298-.24zM1.12 7.515v13.97h3.285v-5.736h1.356c.564 0 .995.106 1.293.318.298.212.567.64.805 1.284l1.55 4.134h3.588l-1.91-4.888c-.312-.813-.69-1.392-1.132-1.737-.312-.243-.705-.42-1.18-.53 1.073-.22 1.874-.694 2.404-1.422.53-.728.795-1.662.795-2.8 0-.89-.202-1.66-.605-2.31-.404-.65-.972-1.133-1.706-1.448-.734-.315-1.72-.472-2.96-.472H1.12zm3.285 2.54h2.502c.834 0 1.442.16 1.825.48.383.32.574.82.574 1.503 0 .67-.191 1.17-.574 1.498-.383.328-.991.492-1.825.492H4.405v-3.973z"/></svg>'
+        },
+        scholar: {
+          color: '#4285f4',
+          svg: '<svg width="21" height="21" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">' +
+                 '<path fill="#4285F4" d="M12 3L1 9l11 6V3z"/>' +
+                 '<path fill="#356AC3" d="M12 3l11 6-11 6V3z"/>' +
+                 '<path fill="#A0C3FF" d="M12 10.5c-3.3 0-6 2.5-6 5.5s2.7 5.5 6 5.5 6-2.5 6-5.5-2.7-5.5-6-5.5z"/>' +
+                 '<path fill="#76A7FA" d="M12 10.5c-2.6 0-4.9 1.6-5.7 3.9 1.7.9 3.6 1.4 5.7 1.4s4-.5 5.7-1.4c-.8-2.3-3.1-3.9-5.7-3.9z"/>' +
+                 '<path fill="#356AC3" d="M21.2 10.2v6.1h1.3V9.5l-1.3.7z"/>' +
+               '</svg>'
+        },
+        github: {
+          color: '#24292f',
+          svg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>'
+        },
+        orcid: {
+          color: '#8fb826',
+          svg: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg>'
+        },
+        ieee: {
+          color: '#00629b',
+          svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none" font-family="sans-serif">IEEE</text></svg>'
+        },
+        x: {
+          color: '#0f172a',
+          svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+        },
+        custom: {
+          color: '#2563eb',
+          svg: ICONS.link
+        }
       };
 
       // =====================================================================
       // SAFE STORAGE & TOKEN HELPERS (TOKEN IS NEVER SAVED IN HTML/STATE)
       // =====================================================================
       function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
-      function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+      function safeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
       function safeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
 
       function getStoredToken() {
@@ -1376,7 +1668,8 @@
 
       function stripEditHash() {
         if (window.location.hash === '#edit' && window.history && window.history.replaceState) {
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          var targetHash = (activePage && activePage !== 'about') ? '#' + activePage : '';
+          window.history.replaceState(null, '', window.location.pathname + window.location.search + targetHash);
         }
       }
 
@@ -1446,6 +1739,28 @@
       }
       function uid(p) { return p + '_' + Math.random().toString(36).slice(2, 9); }
 
+      function slugify(str) {
+        return String(str || 'certificate')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48) || 'certificate';
+      }
+
+      function getCertImageSrc(cert) {
+        if (!cert) return '';
+        return pendingCertImages[cert.id] || cert.imageUrl || '';
+      }
+
+      function getCertFileExt(dataUrl) {
+        var m = String(dataUrl || '').match(/^data:image\/([a-zA-Z0-9+]+);base64,/);
+        if (!m) return 'png';
+        var t = m[1].toLowerCase();
+        if (t === 'jpeg' || t === 'jpg') return 'jpg';
+        if (t === 'webp') return 'webp';
+        return 'png';
+      }
+
       var toastTimer = null;
       function showToast(msg, isSpinner) {
         var el = document.getElementById('toast');
@@ -1454,7 +1769,7 @@
         el.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
         if (!isSpinner) {
-          toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+          toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3500);
         }
       }
 
@@ -1490,9 +1805,25 @@
         }
       }
 
+      function ensureCertDefaults(obj) {
+        if (!Array.isArray(obj.certificateCategories) || !obj.certificateCategories.length) {
+          obj.certificateCategories = JSON.parse(JSON.stringify(DEFAULT_DATA.certificateCategories || [
+            { id: 'cat_conference', name: 'Conference' },
+            { id: 'cat_training', name: 'Training' },
+            { id: 'cat_workshop', name: 'Workshop' },
+            { id: 'cat_award', name: 'Award' }
+          ]));
+        }
+        if (!Array.isArray(obj.certificates)) {
+          obj.certificates = JSON.parse(JSON.stringify(DEFAULT_DATA.certificates || []));
+        }
+      }
+
       function loadState() {
         var rawEl = document.getElementById('portfolio-saved-data');
         DEFAULT_DATA = JSON.parse(rawEl.textContent);
+        ensureCertDefaults(DEFAULT_DATA);
+
         var draft = safeGet(DRAFT_KEY);
         if (draft) {
           try {
@@ -1500,6 +1831,7 @@
             var draftTs = Number(parsed && parsed.lastPublishedAt || 0);
             var fileTs = Number(DEFAULT_DATA.lastPublishedAt || 0);
             if (parsed && parsed.profile && Array.isArray(parsed.publications) && draftTs >= fileTs) {
+              ensureCertDefaults(parsed);
               return parsed;
             }
           } catch (e) {}
@@ -1507,7 +1839,24 @@
         return JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
 
-      function saveDraft() { safeSet(DRAFT_KEY, JSON.stringify(state)); }
+      function saveDraft() {
+        try {
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Graceful QuotaExceededError fallback: strip oversized base64 cert images from localStorage copy while keeping them live in memory
+          try {
+            var slim = JSON.parse(JSON.stringify(state));
+            (slim.certificates || []).forEach(function (c) {
+              if (c.imageUrl && c.imageUrl.indexOf('data:image/') === 0) {
+                pendingCertImages[c.id] = c.imageUrl;
+                c.imageUrl = '';
+              }
+            });
+            window.localStorage.setItem(DRAFT_KEY, JSON.stringify(slim));
+            showToast('Browser storage full—images staged in memory. Click Publish Live soon!');
+          } catch (e2) {}
+        }
+      }
 
       function editBtn(action, id, label) {
         return isEditMode ? '<button type="button" class="btn-edit" data-action="' + action + '" data-id="' + esc(id || '') + '">' + ICONS.pencil + '<span>' + esc(label || 'Edit') + '</span></button>' : '';
@@ -1515,8 +1864,8 @@
       function delBtn(action, id) {
         return isEditMode ? '<button type="button" class="btn-del" data-action="' + action + '" data-id="' + esc(id || '') + '">' + ICONS.trash + '<span>Delete</span></button>' : '';
       }
-      function addBtn(action, label) {
-        return isEditMode ? '<button type="button" class="btn-add" data-action="' + action + '">' + ICONS.plus + '<span>' + esc(label) + '</span></button>' : '';
+      function addBtn(action, label, extraAttr) {
+        return isEditMode ? '<button type="button" class="btn-add" data-action="' + action + '"' + (extraAttr ? ' ' + extraAttr : '') + '>' + ICONS.plus + '<span>' + esc(label) + '</span></button>' : '';
       }
       function secHeader(iconKey, tint, title, subtitle, addHtml) {
         return '<div class="section-head">' +
@@ -1554,7 +1903,7 @@
           var meta = SOCIAL_LOGOS[lk.platform] || SOCIAL_LOGOS.custom;
           var isMail = lk.url.indexOf('mailto:') === 0;
           var attrs = isMail ? '' : ' target="_blank" rel="noopener noreferrer"';
-          return '<a class="social-icon-btn platform-' + esc(lk.platform) + '" style="--hover-color:' + meta.color + ';" href="' + esc(lk.url) + '" title="' + esc(lk.label) + '" aria-label="' + esc(lk.label) + '"' + attrs + '>' + meta.svg + '</a>';
+          return '<a class="social-icon-btn platform-' + esc(lk.platform) + '" style="--brand-color:' + meta.color + ';" href="' + esc(lk.url) + '" title="' + esc(lk.label) + '" aria-label="' + esc(lk.label) + '"' + attrs + '>' + meta.svg + '</a>';
         }).join('');
 
         var statsHtml = (p.stats || []).map(function (st, idx) {
@@ -1792,6 +2141,117 @@
           '</div>';
       }
 
+      // =====================================================================
+      // DYNAMIC CERTIFICATES SECTION (CATEGORIES + PNG UPLOAD + LIGHTBOX)
+      // =====================================================================
+      function renderCertificateCard(cert, catName) {
+        var imgSrc = getCertImageSrc(cert);
+        var isPending = imgSrc.indexOf('data:image/') === 0;
+        var thumbInner = imgSrc
+          ? '<img class="cert-img" src="' + esc(imgSrc) + '" alt="' + esc(cert.title) + '" loading="lazy" />' +
+            '<span class="cert-thumb-overlay">' + ICONS.zoomIn + '<span>Click to expand</span></span>'
+          : '<div class="cert-thumb-fallback">' + ICONS.image + '<span>No image uploaded yet</span></div>';
+
+        var metaBadges = '<span class="badge badge-blue">' + esc(catName) + '</span>';
+        if (cert.date) metaBadges += '<span class="badge badge-purple">' + esc(cert.date) + '</span>';
+        if (isEditMode && isPending) metaBadges += '<span class="badge badge-amber">Pending GitHub Upload</span>';
+
+        return '<article class="card cert-card">' +
+          '<div class="cert-thumb" data-action="view-cert" data-id="' + esc(cert.id) + '" role="button" tabindex="0" aria-label="View ' + esc(cert.title) + '">' + thumbInner + '</div>' +
+          '<div class="cert-card-meta">' + metaBadges + '</div>' +
+          '<h3 class="card-title" style="font-size:16.5px;">' + esc(cert.title) + '</h3>' +
+          (cert.issuer ? '<p style="font-size:13px; font-weight:600; color:var(--accent-bright); margin-top:4px;">' + esc(cert.issuer) + '</p>' : '') +
+          (cert.credentialId ? '<p style="font-size:12.5px; color:var(--text-subtle); margin-top:3px; font-family:var(--font-serif);">ID: ' + esc(cert.credentialId) + '</p>' : '') +
+          (cert.description ? '<p class="card-desc" style="font-size:14px;">' + esc(cert.description) + '</p>' : '') +
+          '<div class="cert-card-footer">' +
+            '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+              (imgSrc ? '<button type="button" class="mini-btn mini-btn-blue" data-action="view-cert" data-id="' + esc(cert.id) + '">' + ICONS.zoomIn + '<span>View Full Size</span></button>' : '') +
+              (cert.verifyUrl ? '<a href="' + esc(cert.verifyUrl) + '" target="_blank" rel="noopener noreferrer" class="mini-btn">Verify ' + ICONS.external + '</a>' : '') +
+            '</div>' +
+            '<div class="edit-controls">' + editBtn('edit-cert', cert.id, '') + delBtn('del-cert', cert.id) + '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderCertificates() {
+        ensureCertDefaults(state);
+        var cats = state.certificateCategories;
+        var certs = state.certificates;
+
+        if (certFilter !== 'all' && !cats.some(function (c) { return c.id === certFilter; })) {
+          certFilter = 'all';
+        }
+
+        var catCounts = {};
+        cats.forEach(function (c) { catCounts[c.id] = 0; });
+        certs.forEach(function (ct) {
+          if (catCounts[ct.categoryId] != null) catCounts[ct.categoryId]++;
+        });
+
+        var tabsHtml = '<button type="button" class="filter-tab' + (certFilter === 'all' ? ' active' : '') + '" data-cert-filter="all">All (' + certs.length + ')</button>' +
+          cats.map(function (c) {
+            return '<button type="button" class="filter-tab' + (certFilter === c.id ? ' active' : '') + '" data-cert-filter="' + esc(c.id) + '">' + esc(c.name) + ' (' + (catCounts[c.id] || 0) + ')</button>';
+          }).join('');
+
+        var headerActions = isEditMode
+          ? '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+              '<button type="button" class="btn-secondary-sm" data-action="manage-cert-cats">' + ICONS.layers + '<span>Manage Sections</span></button>' +
+              addBtn('add-cert', 'Add Certificate') +
+            '</div>'
+          : '';
+
+        var bodyHtml = '';
+        if (certFilter === 'all') {
+          if (!isEditMode && certs.length === 0) {
+            bodyHtml = '<div class="card" style="text-align:center; border-style:dashed; padding:32px; color:var(--text-subtle);">' +
+              '<div style="display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:12px; background:var(--amber-soft); color:var(--amber); margin:0 auto 10px;">' + ICONS.certificate + '</div>' +
+              '<p style="font-weight:600; color:var(--text);">Certificates will be added soon.</p>' +
+              '<p style="font-size:13px; margin-top:4px;">Check back later for conference, training, workshop, and award certificates.</p>' +
+            '</div>';
+          } else {
+            bodyHtml = cats.map(function (cat) {
+              var items = certs.filter(function (x) { return x.categoryId === cat.id; });
+              if (!isEditMode && items.length === 0) return '';
+              var groupHead = '<div class="cert-cat-head">' +
+                '<div class="cert-cat-title"><span>' + esc(cat.name) + '</span><span class="badge badge-blue">' + items.length + '</span></div>' +
+                (isEditMode ? addBtn('add-cert', 'Add to ' + cat.name, 'data-cat-id="' + esc(cat.id) + '"') : '') +
+              '</div>';
+              var gridContent = items.length
+                ? '<div class="cert-grid">' + items.map(function (ct) { return renderCertificateCard(ct, cat.name); }).join('') + '</div>'
+                : '<div class="card" style="text-align:center; border-style:dashed; padding:22px; color:var(--text-subtle); font-size:13.5px;">No certificates in <strong>' + esc(cat.name) + '</strong> yet. Click <strong>+ Add to ' + esc(cat.name) + '</strong> to upload a PNG/JPG certificate.</div>';
+              return '<div class="cert-cat-group">' + groupHead + gridContent + '</div>';
+            }).join('');
+          }
+        } else {
+          var activeCat = cats.find(function (c) { return c.id === certFilter; });
+          var activeCatName = activeCat ? activeCat.name : 'Certificates';
+          var filteredCerts = certs.filter(function (x) { return x.categoryId === certFilter; });
+          if (filteredCerts.length) {
+            bodyHtml = '<div class="cert-grid">' + filteredCerts.map(function (ct) { return renderCertificateCard(ct, activeCatName); }).join('') + '</div>';
+          } else {
+            bodyHtml = '<div class="card" style="text-align:center; border-style:dashed; padding:28px; color:var(--text-subtle);">' +
+              '<p style="font-size:14px;">No certificates added under <strong>' + esc(activeCatName) + '</strong> yet.</p>' +
+              (isEditMode ? '<div style="margin-top:12px;">' + addBtn('add-cert', 'Add Certificate', 'data-cat-id="' + esc(certFilter) + '"') + '</div>' : '') +
+            '</div>';
+          }
+        }
+
+        var secEl = document.getElementById('certificates');
+        secEl.innerHTML =
+          secHeader('certificate', 'tint-amber', 'Certificates', 'Certificates from conferences, trainings, workshops, awards, and academic achievements.', headerActions) +
+          '<div class="filter-bar"><div class="filter-tabs">' + tabsHtml + '</div></div>' +
+          bodyHtml;
+
+        // Graceful image error fallback (e.g., while GitHub Pages finishes deploying a newly uploaded PNG)
+        secEl.querySelectorAll('img.cert-img').forEach(function (img) {
+          img.addEventListener('error', function () {
+            var wrap = img.parentElement;
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="cert-thumb-fallback">' + ICONS.image + '<span>Image syncing... refresh shortly</span></div>';
+          });
+        });
+      }
+
       function renderStars(rating) {
         var r = Number(rating) || 0;
         var out = '';
@@ -1866,7 +2326,7 @@
         var rowsHtml = filtered.length ? filtered.map(function (n) {
           var badgeCls = catColor[n.category] || 'badge-blue';
           return '<article class="card news-card">' +
-            '<div class="news-date-col"><span class="badge badge-blue" style="font-family:ui-monospace,SFMono-Regular,monospace;">' + esc(n.displayDate || n.sortDate) + '</span></div>' +
+            '<div class="news-date-col"><span class="badge badge-blue" style="font-family:var(--font-serif);">' + esc(n.displayDate || n.sortDate) + '</span></div>' +
             '<div class="news-body-col">' +
               '<div class="card-top" style="margin-bottom:6px;"><span class="badge ' + badgeCls + '">' + esc(n.category) + '</span>' +
               '<div class="edit-controls">' + editBtn('edit-news', n.id) + delBtn('del-news', n.id) + '</div></div>' +
@@ -1891,6 +2351,7 @@
         renderPublications();
         renderProjects();
         renderHonors();
+        renderCertificates();
         renderReferences();
         renderNews();
       }
@@ -2018,18 +2479,26 @@
       // UNIVERSAL MODAL SYSTEM
       // =====================================================================
       var modalBackdrop = document.getElementById('modal-backdrop');
+      var modalBox = document.getElementById('modal-box');
       var modalTitle = document.getElementById('modal-title');
       var modalBody = document.getElementById('modal-body');
       var modalFooter = document.getElementById('modal-footer');
       function closeModal() {
         modalBackdrop.classList.add('hidden');
+        modalBox.classList.remove('lightbox-box');
         modalTitle.innerHTML = '';
         modalBody.innerHTML = '';
         modalFooter.innerHTML = '';
       }
       document.getElementById('modal-close').onclick = closeModal;
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop && modalBox.classList.contains('lightbox-box')) {
+          closeModal();
+        }
+      });
 
       function openModal(title, bodyHtml, onSave, customFooter) {
+        modalBox.classList.remove('lightbox-box');
         modalTitle.textContent = title;
         modalBody.innerHTML = bodyHtml;
         if (customFooter) {
@@ -2053,6 +2522,268 @@
         var t = type || 'text';
         if (t === 'textarea') return '<div class="field-group"><label for="' + id + '">' + esc(label) + '</label><textarea id="' + id + '" rows="3" class="field-input">' + esc(val || '') + '</textarea></div>';
         return '<div class="field-group"><label for="' + id + '">' + esc(label) + '</label><input id="' + id + '" type="' + t + '" value="' + esc(val || '') + '" class="field-input" /></div>';
+      }
+
+      // =====================================================================
+      // CERTIFICATE MODALS (LIGHTBOX, MANAGE SECTIONS, ADD/EDIT CERTIFICATE)
+      // =====================================================================
+      function openCertificateLightbox(certId) {
+        var cert = (state.certificates || []).find(function (x) { return x.id === certId; });
+        if (!cert) return;
+        var imgSrc = getCertImageSrc(cert);
+        var cat = (state.certificateCategories || []).find(function (c) { return c.id === cert.categoryId; });
+        var catName = cat ? cat.name : 'Certificate';
+
+        var body =
+          (imgSrc ? '<div class="lightbox-img-wrap"><img src="' + esc(imgSrc) + '" alt="' + esc(cert.title) + '" /></div>' : '') +
+          '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' +
+            '<span class="badge badge-blue">' + esc(catName) + '</span>' +
+            (cert.date ? '<span class="badge badge-purple">' + esc(cert.date) + '</span>' : '') +
+            (cert.credentialId ? '<span class="badge badge-dark">ID: ' + esc(cert.credentialId) + '</span>' : '') +
+          '</div>' +
+          (cert.issuer ? '<p style="font-size:14px; font-weight:600; color:var(--accent-bright);">' + esc(cert.issuer) + '</p>' : '') +
+          (cert.description ? '<p style="font-size:15px; color:var(--text-muted); line-height:1.62; text-align:justify; text-justify:inter-word; overflow-wrap:break-word;">' + esc(cert.description) + '</p>' : '');
+
+        var footer =
+          (cert.verifyUrl ? '<a href="' + esc(cert.verifyUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' + ICONS.external + '<span>Verify Certificate</span></a>' : '') +
+          '<button id="lb-close" type="button" class="btn btn-outline">Close</button>';
+
+        openModal(cert.title, body, null, footer);
+        modalBox.classList.add('lightbox-box');
+        document.getElementById('lb-close').onclick = closeModal;
+      }
+
+      function openCertCategoriesModal() {
+        ensureCertDefaults(state);
+        var temp = JSON.parse(JSON.stringify(state.certificateCategories));
+
+        function drawRows() {
+          var box = document.getElementById('cert-cat-rows');
+          box.innerHTML = temp.map(function (c, i) {
+            var count = (state.certificates || []).filter(function (x) { return x.categoryId === c.id; }).length;
+            return '<div class="cert-cat-row">' +
+              '<input class="field-input" data-ci="' + i + '" value="' + esc(c.name) + '" placeholder="Section name" />' +
+              '<span class="badge badge-blue">' + count + ' item' + (count === 1 ? '' : 's') + '</span>' +
+              '<button type="button" class="btn-edit" data-cmove="up" data-ci="' + i + '" title="Move Up"' + (i === 0 ? ' disabled style="opacity:0.4;"' : '') + '>' + ICONS.arrowUp + '</button>' +
+              '<button type="button" class="btn-edit" data-cmove="down" data-ci="' + i + '" title="Move Down"' + (i === temp.length - 1 ? ' disabled style="opacity:0.4;"' : '') + '>' + ICONS.arrowDown + '</button>' +
+              '<button type="button" class="btn-del" data-cdel="' + i + '" title="Delete Section">' + ICONS.trash + '</button>' +
+            '</div>';
+          }).join('');
+
+          box.querySelectorAll('input[data-ci]').forEach(function (inp) {
+            inp.addEventListener('input', function (e) {
+              temp[Number(e.target.getAttribute('data-ci'))].name = e.target.value;
+            });
+          });
+          box.querySelectorAll('button[data-cmove]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              var idx = Number(e.currentTarget.getAttribute('data-ci'));
+              var dir = e.currentTarget.getAttribute('data-cmove');
+              var target = dir === 'up' ? idx - 1 : idx + 1;
+              if (target < 0 || target >= temp.length) return;
+              var moved = temp.splice(idx, 1)[0];
+              temp.splice(target, 0, moved);
+              drawRows();
+            });
+          });
+          box.querySelectorAll('button[data-cdel]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+              if (temp.length <= 1) {
+                showToast('At least one certificate section must remain.');
+                return;
+              }
+              var idx = Number(e.currentTarget.getAttribute('data-cdel'));
+              temp.splice(idx, 1);
+              drawRows();
+            });
+          });
+        }
+
+        var html =
+          '<div class="alert-box alert-info">Add, rename, reorder, or remove certificate sections (e.g., Conference, Training, Workshop, Online Course). Deleting a section with certificates moves them to the first remaining section.</div>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<input id="new-cert-cat-name" type="text" class="field-input" placeholder="New section name (e.g., Online Course)" style="flex:1;" />' +
+            '<button id="btn-add-cert-cat" type="button" class="btn-add" style="white-space:nowrap;">' + ICONS.plus + '<span>Add Section</span></button>' +
+          '</div>' +
+          '<div id="cert-cat-rows" style="display:flex; flex-direction:column; gap:10px;"></div>';
+
+        openModal('Manage Certificate Sections', html, function () {
+          var cleaned = temp.map(function (c) {
+            return { id: c.id, name: String(c.name || '').trim() };
+          }).filter(function (c) { return c.name.length > 0; });
+          if (!cleaned.length) {
+            showToast('Please keep at least one named section.');
+            return false;
+          }
+          var validIds = {};
+          cleaned.forEach(function (c) { validIds[c.id] = true; });
+          var fallbackId = cleaned[0].id;
+          var movedCount = 0;
+          (state.certificates || []).forEach(function (ct) {
+            if (!validIds[ct.categoryId]) {
+              ct.categoryId = fallbackId;
+              movedCount++;
+            }
+          });
+          state.certificateCategories = cleaned;
+          if (movedCount > 0) {
+            showToast('Moved ' + movedCount + ' certificate' + (movedCount > 1 ? 's' : '') + ' to ' + cleaned[0].name + '.');
+          }
+        });
+
+        drawRows();
+        var addInp = document.getElementById('new-cert-cat-name');
+        function addSection() {
+          var name = (addInp.value || '').trim();
+          if (!name) return;
+          temp.push({ id: uid('cat'), name: name });
+          addInp.value = '';
+          drawRows();
+        }
+        document.getElementById('btn-add-cert-cat').onclick = addSection;
+        addInp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); addSection(); }
+        });
+      }
+
+      function openCertificateModal(certId, presetCategoryId) {
+        ensureCertDefaults(state);
+        var existing = certId ? state.certificates.find(function (x) { return x.id === certId; }) : null;
+        var isNew = !existing;
+        var cert = existing || {
+          id: uid('cert'),
+          categoryId: presetCategoryId || state.certificateCategories[0].id,
+          title: '',
+          issuer: '',
+          date: '',
+          credentialId: '',
+          verifyUrl: '',
+          description: '',
+          imageUrl: ''
+        };
+        var tempDataUrl = pendingCertImages[cert.id] || (cert.imageUrl && cert.imageUrl.indexOf('data:image/') === 0 ? cert.imageUrl : '');
+        var tempUrlPath = cert.imageUrl && cert.imageUrl.indexOf('data:image/') !== 0 ? cert.imageUrl : '';
+        var currentPreview = tempDataUrl || tempUrlPath;
+
+        var catOptions = state.certificateCategories.map(function (c) {
+          return '<option value="' + esc(c.id) + '"' + (cert.categoryId === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+        }).join('');
+
+        var html =
+          '<div class="alert-box alert-info">Uploaded PNG/JPG certificates are staged locally and automatically committed to the <strong>certificates/</strong> folder on GitHub when you click <strong>Publish Live to GitHub</strong>.</div>' +
+          '<div class="cert-preview-box" id="m-cert-preview">' +
+            (currentPreview ? '<img src="' + esc(currentPreview) + '" alt="Certificate preview" />' : '<div class="cert-thumb-fallback">' + ICONS.image + '<span>Upload a PNG, JPG, or WebP certificate</span></div>') +
+          '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+            '<label class="btn-add" style="cursor:pointer;">' + ICONS.image + '<span>Upload PNG / JPG</span><input id="m-cert-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" /></label>' +
+            '<button id="m-cert-remove-img" type="button" class="btn-del">' + ICONS.trash + '<span>Remove Image</span></button>' +
+          '</div>' +
+          field('ct-img-url', 'Image File Path / URL (optional, e.g. certificates/my-cert.png)', tempUrlPath) +
+          '<div class="field-row-2">' +
+            '<div class="field-group"><label for="ct-cat">Section / Category</label><select id="ct-cat" class="field-input">' + catOptions + '</select></div>' +
+            field('ct-date', 'Date (e.g., Nov 2025)', cert.date) +
+          '</div>' +
+          field('ct-title', 'Certificate Title *', cert.title) +
+          '<div class="field-row-2">' +
+            field('ct-issuer', 'Issuer / Organization', cert.issuer) +
+            field('ct-cred', 'Credential ID (optional)', cert.credentialId) +
+          '</div>' +
+          field('ct-verify', 'Verify URL (optional)', cert.verifyUrl) +
+          field('ct-desc', 'Short Description (optional)', cert.description, 'textarea');
+
+        openModal(isNew ? 'Add Certificate' : 'Edit Certificate', html, function () {
+          var title = document.getElementById('ct-title').value.trim();
+          if (!title) {
+            showToast('Please enter a certificate title.');
+            return false;
+          }
+          cert.categoryId = document.getElementById('ct-cat').value;
+          cert.date = document.getElementById('ct-date').value.trim();
+          cert.title = title;
+          cert.issuer = document.getElementById('ct-issuer').value.trim();
+          cert.credentialId = document.getElementById('ct-cred').value.trim();
+          cert.verifyUrl = document.getElementById('ct-verify').value.trim();
+          cert.description = document.getElementById('ct-desc').value.trim();
+
+          var urlVal = document.getElementById('ct-img-url').value.trim();
+          if (urlVal) {
+            cert.imageUrl = urlVal;
+            delete pendingCertImages[cert.id];
+          } else if (tempDataUrl) {
+            pendingCertImages[cert.id] = tempDataUrl;
+            cert.imageUrl = tempDataUrl;
+          } else {
+            cert.imageUrl = '';
+            delete pendingCertImages[cert.id];
+          }
+
+          if (isNew) state.certificates.unshift(cert);
+        });
+
+        var previewEl = document.getElementById('m-cert-preview');
+        var urlInput = document.getElementById('ct-img-url');
+
+        urlInput.addEventListener('input', function (e) {
+          var v = e.target.value.trim();
+          if (v) {
+            previewEl.innerHTML = '<img src="' + esc(v) + '" alt="Certificate preview" />';
+          } else if (tempDataUrl) {
+            previewEl.innerHTML = '<img src="' + esc(tempDataUrl) + '" alt="Certificate preview" />';
+          } else {
+            previewEl.innerHTML = '<div class="cert-thumb-fallback">' + ICONS.image + '<span>Upload a PNG, JPG, or WebP certificate</span></div>';
+          }
+        });
+
+        document.getElementById('m-cert-file').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var rawDataUrl = ev.target.result;
+            var img = new Image();
+            img.onload = function () {
+              var maxEdge = Math.max(img.width, img.height);
+              var isPng = file.type === 'image/png';
+              // Keep original crisp PNG/image if already small enough
+              if (file.size <= 1.2 * 1024 * 1024 && maxEdge <= 1800) {
+                tempDataUrl = rawDataUrl;
+                urlInput.value = '';
+                previewEl.innerHTML = '<img src="' + esc(tempDataUrl) + '" alt="Certificate preview" />';
+                showToast('Certificate image ready! Click Save Changes.');
+                return;
+              }
+              // Smoothly downscale oversized certificates keeping aspect ratio
+              var targetMax = 1600;
+              var scale = maxEdge > targetMax ? targetMax / maxEdge : 1;
+              var w = Math.round(img.width * scale);
+              var h = Math.round(img.height * scale);
+              var c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              var ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              var outUrl = '';
+              if (isPng) {
+                var pngCandidate = c.toDataURL('image/png');
+                // Estimate decoded size; if still huge (> ~1.4MB), fall back to crisp JPEG 0.90
+                outUrl = pngCandidate.length * 0.75 <= 1.4 * 1024 * 1024 ? pngCandidate : c.toDataURL('image/jpeg', 0.90);
+              } else {
+                outUrl = c.toDataURL('image/jpeg', 0.90);
+              }
+              tempDataUrl = outUrl;
+              urlInput.value = '';
+              previewEl.innerHTML = '<img src="' + esc(tempDataUrl) + '" alt="Certificate preview" />';
+              showToast('Certificate image optimized! Click Save Changes.');
+            };
+            img.src = rawDataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('m-cert-remove-img').onclick = function () {
+          tempDataUrl = '';
+          urlInput.value = '';
+          previewEl.innerHTML = '<div class="cert-thumb-fallback">' + ICONS.image + '<span>Upload a PNG, JPG, or WebP certificate</span></div>';
+        };
       }
 
       // PROFILE & PHOTO UPLOADER (SUPPORTS EMBEDDED UPLOAD OR FILE PATH/URL)
@@ -2151,7 +2882,7 @@
               return '<option value="' + o[0] + '"' + (lk.platform === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
             }).join('');
             return '<div class="sl-row">' +
-              '<span class="social-icon-btn" style="color:' + meta.color + '; pointer-events:none;">' + meta.svg + '</span>' +
+              '<span class="social-icon-btn platform-' + esc(lk.platform) + '" style="--brand-color:' + meta.color + '; pointer-events:none;">' + meta.svg + '</span>' +
               '<select class="field-input" data-si="' + i + '" data-sf="platform">' + sel + '</select>' +
               '<input class="field-input" data-si="' + i + '" data-sf="label" value="' + esc(lk.label) + '" placeholder="Label" />' +
               '<input class="field-input" data-si="' + i + '" data-sf="url" value="' + esc(lk.url) + '" placeholder="https://..." />' +
@@ -2190,12 +2921,20 @@
       }
 
       // =====================================================================
-      // CLEAN SELF-CONTAINED HTML BUILDER & 1-CLICK GITHUB PUBLISH
+      // CLEAN SELF-CONTAINED HTML BUILDER & SEQUENTIAL GITHUB PUBLISH
       // =====================================================================
-      function buildExportHtml(hideEditBtn, publishedAtTs) {
+      function buildExportHtml(hideEditBtn, publishedAtTs, includePendingCertImages) {
         var exp = JSON.parse(JSON.stringify(state));
         exp.publishedMode = !!hideEditBtn;
         exp.lastPublishedAt = typeof publishedAtTs === 'number' ? publishedAtTs : Number(state.lastPublishedAt || 0);
+
+        if (includePendingCertImages && Array.isArray(exp.certificates)) {
+          exp.certificates.forEach(function (c) {
+            if (pendingCertImages[c.id]) {
+              c.imageUrl = pendingCertImages[c.id];
+            }
+          });
+        }
 
         var clone = document.documentElement.cloneNode(true);
         clone.classList.remove('dark');
@@ -2208,17 +2947,23 @@
           var el = clone.querySelector(sel);
           if (el) el.innerHTML = '';
         });
+        var mBox = clone.querySelector('#modal-box');
+        if (mBox) mBox.classList.remove('lightbox-box');
         var hdr = clone.querySelector('#site-header');
         if (hdr) hdr.style.top = '0px';
 
-        clone.querySelectorAll('#desktop-nav a').forEach(function (a) {
+        clone.querySelectorAll('#desktop-nav a, #mobile-menu a').forEach(function (a) {
           if (a.getAttribute('href') === '#about') a.classList.add('active');
           else a.classList.remove('active');
         });
 
-        ['about', 'research', 'education', 'publications', 'projects', 'honors', 'references', 'news'].forEach(function (id) {
+        ['about', 'research', 'education', 'publications', 'projects', 'honors', 'certificates', 'references', 'news'].forEach(function (id) {
           var s = clone.querySelector('#' + id);
-          if (s) s.innerHTML = '';
+          if (s) {
+            s.innerHTML = '';
+            if (id === 'about') s.classList.add('page-active');
+            else s.classList.remove('page-active');
+          }
         });
 
         var dataEl = clone.querySelector('#portfolio-saved-data');
@@ -2226,6 +2971,33 @@
           dataEl.textContent = '\n' + JSON.stringify(exp, null, 2).replace(/</g, '\\u003c') + '\n  ';
         }
         return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      function uploadBinaryFileToGitHub(repoPath, base64Content, commitMsg, headers) {
+        var url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + repoPath;
+        return fetch(url + '?ref=' + encodeURIComponent(GH_BRANCH), { headers: headers, cache: 'no-store' })
+          .then(function (res) {
+            if (res.status === 404) return null;
+            if (res.status === 401) throw { status: 401, message: 'Token expired or invalid (401). Please sign in again.' };
+            if (res.status === 403) throw { status: 403, message: 'Permission denied (403). Ensure Contents is Read and write.' };
+            if (!res.ok) throw { status: res.status, message: 'Failed checking ' + repoPath + ' (HTTP ' + res.status + ').' };
+            return res.json();
+          })
+          .then(function (meta) {
+            var body = { message: commitMsg, content: base64Content, branch: GH_BRANCH };
+            if (meta && meta.sha) body.sha = meta.sha;
+            return fetch(url, {
+              method: 'PUT',
+              headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+              body: JSON.stringify(body)
+            });
+          })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) throw { status: res.status, message: (data && data.message) || ('Failed uploading ' + repoPath + ' (HTTP ' + res.status + ').') };
+              return data;
+            });
+          });
       }
 
       function publishToGitHub(commitMsg, statusEl, publishBtn) {
@@ -2236,74 +3008,103 @@
           return;
         }
 
-        var nextPublishedAt = Date.now();
-        var html = buildExportHtml(true, nextPublishedAt);
-
-        // Defense-in-depth: never allow a token string to appear inside exported HTML
-        if (html.indexOf(token) !== -1) {
-          statusEl.className = 'alert-box alert-error';
-          statusEl.textContent = 'Security error: aborted publish because token pattern was detected in output.';
-          statusEl.classList.remove('hidden');
-          return;
-        }
-
         var headers = ghHeaders(token);
         var baseUrl = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + GH_PATH;
 
         publishBtn.disabled = true;
         publishBtn.innerHTML = '<span class="spinner"></span><span>Publishing...</span>';
         statusEl.className = 'alert-box alert-info';
-        statusEl.innerHTML = 'Fetching latest repository SHA and uploading updated <strong>' + esc(GH_PATH) + '</strong>...';
         statusEl.classList.remove('hidden');
 
-        function attemptPut(retried) {
-          var sha = null;
-          return fetch(baseUrl + '?ref=' + encodeURIComponent(GH_BRANCH), { headers: headers, cache: 'no-store' })
-            .then(function (res) {
-              if (res.status === 401) throw { status: 401, message: 'Token expired or invalid (401). Please log out and sign in again.' };
-              if (res.status === 403) throw { status: 403, message: 'Missing Contents: Read and write permission (403).' };
-              if (res.status === 404) return null;
-              if (!res.ok) throw { status: res.status, message: 'Failed to read existing file (HTTP ' + res.status + ').' };
-              return res.json();
-            })
-            .then(function (meta) {
-              if (meta && meta.sha) sha = meta.sha;
-              var body = {
-                message: commitMsg || ('Update portfolio content (' + new Date().toISOString().slice(0, 10) + ')'),
-                content: utf8ToBase64(html),
-                branch: GH_BRANCH
-              };
-              if (sha) body.sha = sha;
-              return fetch(baseUrl, {
-                method: 'PUT',
-                headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-                body: JSON.stringify(body)
-              });
-            })
-            .then(function (res) {
-              if (res.status === 409 && !retried) {
-                return attemptPut(true);
-              }
-              return res.json().then(function (data) {
-                if (res.status === 401) throw { status: 401, message: 'Token expired or invalid (401). Please sign in again.' };
-                if (res.status === 403) throw { status: 403, message: 'Permission denied (403). Ensure Contents is set to Read and write.' };
-                if (res.status === 409) throw { status: 409, message: 'Conflict (409): Repository changed concurrently. Please try again.' };
-                if (!res.ok) throw { status: res.status, message: (data && data.message) || ('GitHub API error (HTTP ' + res.status + ').') };
-                return data;
-              });
-            });
-        }
+        // 1) Collect all certificates with pending data:image/ URLs
+        var pendingCerts = (state.certificates || []).filter(function (c) {
+          var src = getCertImageSrc(c);
+          return src && src.indexOf('data:image/') === 0;
+        });
 
-        attemptPut(false)
-          .then(function (data) {
-            state.lastPublishedAt = nextPublishedAt;
+        // 2) Sequentially upload pending certificate images to certificates/ folder
+        var uploadChain = Promise.resolve();
+        pendingCerts.forEach(function (cert, index) {
+          uploadChain = uploadChain.then(function () {
+            var dataUrl = getCertImageSrc(cert);
+            var ext = getCertFileExt(dataUrl);
+            var base64 = dataUrl.replace(/^data:image\/[a-zA-Z0-9+]+;base64,/, '');
+            var filename = slugify(cert.title) + '-' + cert.id.replace(/[^a-zA-Z0-9]/g, '').slice(-6) + '.' + ext;
+            var repoPath = 'certificates/' + filename;
+            statusEl.innerHTML = 'Uploading certificate image <strong>' + (index + 1) + ' of ' + pendingCerts.length + '</strong> (<code>' + esc(repoPath) + '</code>)...';
+            return uploadBinaryFileToGitHub(repoPath, base64, 'Add certificate image: ' + filename, headers)
+              .then(function () {
+                cert.imageUrl = repoPath;
+                delete pendingCertImages[cert.id];
+              });
+          });
+        });
+
+        // 3) Commit lightweight index.html after all images succeed
+        uploadChain
+          .then(function () {
+            var nextPublishedAt = Date.now();
+            var html = buildExportHtml(true, nextPublishedAt, false);
+
+            // Defense-in-depth: never allow a token string to appear inside exported HTML
+            if (html.indexOf(token) !== -1) {
+              throw { status: 0, message: 'Security error: aborted publish because token pattern was detected in output.' };
+            }
+
+            statusEl.innerHTML = 'Fetching latest repository SHA and uploading updated <strong>' + esc(GH_PATH) + '</strong>...';
+
+            function attemptPut(retried) {
+              var sha = null;
+              return fetch(baseUrl + '?ref=' + encodeURIComponent(GH_BRANCH), { headers: headers, cache: 'no-store' })
+                .then(function (res) {
+                  if (res.status === 401) throw { status: 401, message: 'Token expired or invalid (401). Please log out and sign in again.' };
+                  if (res.status === 403) throw { status: 403, message: 'Missing Contents: Read and write permission (403).' };
+                  if (res.status === 404) return null;
+                  if (!res.ok) throw { status: res.status, message: 'Failed to read existing file (HTTP ' + res.status + ').' };
+                  return res.json();
+                })
+                .then(function (meta) {
+                  if (meta && meta.sha) sha = meta.sha;
+                  var body = {
+                    message: commitMsg || ('Update portfolio content (' + new Date().toISOString().slice(0, 10) + ')'),
+                    content: utf8ToBase64(html),
+                    branch: GH_BRANCH
+                  };
+                  if (sha) body.sha = sha;
+                  return fetch(baseUrl, {
+                    method: 'PUT',
+                    headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+                    body: JSON.stringify(body)
+                  });
+                })
+                .then(function (res) {
+                  if (res.status === 409 && !retried) {
+                    return attemptPut(true);
+                  }
+                  return res.json().then(function (data) {
+                    if (res.status === 401) throw { status: 401, message: 'Token expired or invalid (401). Please sign in again.' };
+                    if (res.status === 403) throw { status: 403, message: 'Permission denied (403). Ensure Contents is set to Read and write.' };
+                    if (res.status === 409) throw { status: 409, message: 'Conflict (409): Repository changed concurrently. Please try again.' };
+                    if (!res.ok) throw { status: res.status, message: (data && data.message) || ('GitHub API error (HTTP ' + res.status + ').') };
+                    return { data: data, nextPublishedAt: nextPublishedAt };
+                  });
+                });
+            }
+
+            return attemptPut(false);
+          })
+          .then(function (result) {
+            state.lastPublishedAt = result.nextPublishedAt;
             DEFAULT_DATA = JSON.parse(JSON.stringify(state));
             saveDraft();
-            var commitUrl = (data && data.commit && data.commit.html_url) ? data.commit.html_url : ('https://github.com/' + GH_OWNER + '/' + GH_REPO + '/commits/' + GH_BRANCH);
+            renderCertificates();
+            var commitUrl = (result.data && result.data.commit && result.data.commit.html_url) ? result.data.commit.html_url : ('https://github.com/' + GH_OWNER + '/' + GH_REPO + '/commits/' + GH_BRANCH);
             var liveUrl = 'https://tanmoy-eeejust.github.io/' + GH_REPO + '/';
             statusEl.className = 'alert-box alert-success';
             statusEl.innerHTML =
-              '<strong>Published live to GitHub!</strong> GitHub Pages rebuilds in ~30&ndash;60 seconds.<br/>' +
+              '<strong>Published live to GitHub!</strong>' +
+              (pendingCerts.length ? ' Uploaded ' + pendingCerts.length + ' certificate image' + (pendingCerts.length > 1 ? 's' : '') + ' to <code>certificates/</code>.' : '') +
+              ' GitHub Pages rebuilds in ~30&ndash;60 seconds.<br/>' +
               '<a href="' + esc(commitUrl) + '" target="_blank" rel="noopener noreferrer">View commit on GitHub</a> &bull; ' +
               '<a href="' + esc(liveUrl) + '" target="_blank" rel="noopener noreferrer">Open live site</a>';
             publishBtn.disabled = false;
@@ -2330,10 +3131,20 @@
 
       function openPublishModal() {
         var todayIso = new Date().toISOString().slice(0, 10);
+        var pendingCount = (state.certificates || []).filter(function (c) {
+          var src = getCertImageSrc(c);
+          return src && src.indexOf('data:image/') === 0;
+        }).length;
+
+        var pendingNote = pendingCount > 0
+          ? '<div class="alert-box alert-info">' + pendingCount + ' certificate image' + (pendingCount > 1 ? 's' : '') + ' will be automatically uploaded to the <strong>certificates/</strong> folder before updating <strong>index.html</strong>.</div>'
+          : '';
+
         var body =
           '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">' +
             '<span class="badge badge-blue" style="font-family:ui-monospace,SFMono-Regular,monospace;">' + esc(GH_OWNER) + ' / ' + esc(GH_REPO) + ' (' + esc(GH_BRANCH) + ' &rarr; ' + esc(GH_PATH) + ')</span>' +
           '</div>' +
+          pendingNote +
           field('gh-commit-msg', 'Commit Message', 'Update portfolio content (' + todayIso + ')') +
           '<div id="gh-publish-status" class="alert-box hidden"></div>' +
           '<button id="btn-gh-publish" type="button" class="btn btn-emerald" style="width:100%;">' + ICONS.uploadCloud + '<span>Commit &amp; Publish Live</span></button>' +
@@ -2357,7 +3168,7 @@
         };
 
         document.getElementById('btn-dl-html').onclick = function () {
-          var html = buildExportHtml(document.getElementById('pub-hide-edit').checked, Date.now());
+          var html = buildExportHtml(document.getElementById('pub-hide-edit').checked, Date.now(), true);
           var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
           var url = URL.createObjectURL(blob);
           var a = document.createElement('a');
@@ -2367,7 +3178,7 @@
           showToast('Downloaded index.html!');
         };
         document.getElementById('btn-cp-html').onclick = function () {
-          copyText(buildExportHtml(document.getElementById('pub-hide-edit').checked, Date.now()), 'Complete HTML code copied!');
+          copyText(buildExportHtml(document.getElementById('pub-hide-edit').checked, Date.now(), true), 'Complete HTML code copied!');
         };
       }
 
@@ -2380,6 +3191,7 @@
         document.getElementById('rst-cancel').onclick = closeModal;
         document.getElementById('rst-confirm').onclick = function () {
           safeRemove(DRAFT_KEY);
+          pendingCertImages = {};
           state = JSON.parse(JSON.stringify(DEFAULT_DATA));
           closeModal();
           renderAll();
@@ -2394,6 +3206,9 @@
         var fBtn = e.target.closest('[data-pub-filter]');
         if (fBtn) { pubFilter = fBtn.getAttribute('data-pub-filter'); renderPublications(); return; }
 
+        var cBtn = e.target.closest('[data-cert-filter]');
+        if (cBtn) { certFilter = cBtn.getAttribute('data-cert-filter'); renderCertificates(); return; }
+
         var nBtn = e.target.closest('[data-news-filter]');
         if (nBtn) { newsFilter = nBtn.getAttribute('data-news-filter'); renderNews(); return; }
 
@@ -2401,6 +3216,19 @@
         if (!btn) return;
         var action = btn.getAttribute('data-action');
         var id = btn.getAttribute('data-id');
+
+        if (action === 'view-cert') { openCertificateLightbox(id); return; }
+        if (action === 'manage-cert-cats') { openCertCategoriesModal(); return; }
+        if (action === 'add-cert') { openCertificateModal(null, btn.getAttribute('data-cat-id') || null); return; }
+        if (action === 'edit-cert') { openCertificateModal(id, null); return; }
+        if (action === 'del-cert') {
+          state.certificates = (state.certificates || []).filter(function (x) { return x.id !== id; });
+          delete pendingCertImages[id];
+          saveDraft();
+          renderCertificates();
+          showToast('Certificate deleted locally. Click Publish Live to update GitHub.');
+          return;
+        }
 
         if (action === 'copy-email') { copyText(id, 'Email copied: ' + id); return; }
         if (action === 'copy-cite') {
@@ -2643,23 +3471,94 @@
         if (action === 'del-news') { state.news = (state.news || []).filter(function (x) { return x.id !== id; }); saveDraft(); renderAll(); return; }
       });
 
+      // Allow keyboard Enter/Space on certificate thumbnails
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('cert-thumb')) {
+          e.preventDefault();
+          var cid = e.target.getAttribute('data-id');
+          if (cid) openCertificateLightbox(cid);
+        }
+      });
+
       // =====================================================================
-      // SCROLL SPY
+      // MULTI-PAGE HASH ROUTER (SINGLE-FILE NAVIGATION)
       // =====================================================================
-      function initScrollSpy() {
-        var links = document.querySelectorAll('#desktop-nav a');
-        var ids = ['about', 'research', 'education', 'publications', 'projects', 'honors', 'references', 'news'];
-        window.addEventListener('scroll', function () {
-          var scrollY = window.scrollY + 120;
-          var activeId = 'about';
-          for (var i = 0; i < ids.length; i++) {
-            var sec = document.getElementById(ids[i]);
-            if (sec && sec.offsetTop <= scrollY) activeId = ids[i];
+      var PAGE_IDS = ['about', 'research', 'education', 'publications', 'projects', 'honors', 'certificates', 'references', 'news'];
+      var PAGE_TITLES = {
+        about: null,
+        research: 'Research',
+        education: 'Education & Experience',
+        publications: 'Publications',
+        projects: 'Projects & Skills',
+        honors: 'Honors & Service',
+        certificates: 'Certificates',
+        references: 'References & Recommendations',
+        news: 'News & Updates'
+      };
+      var activePage = 'about';
+
+      function resolvePageFromHash(rawHash) {
+        var h = String(rawHash || '').replace(/^#/, '').trim().toLowerCase();
+        if (!h || h === 'home') return 'about';
+        if (h === 'edit') return null; // preserve current page while opening Owner Login
+        return PAGE_IDS.indexOf(h) !== -1 ? h : 'about';
+      }
+
+      function scrollToTopInstant() {
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch (err) {
+          var prevBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
+          window.scrollTo(0, 0);
+          document.documentElement.style.scrollBehavior = prevBehavior;
+        }
+      }
+
+      function showPage(pageId, updateHash) {
+        if (PAGE_IDS.indexOf(pageId) === -1) pageId = 'about';
+        activePage = pageId;
+
+        PAGE_IDS.forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (!sec) return;
+          if (id === pageId) sec.classList.add('page-active');
+          else sec.classList.remove('page-active');
+        });
+
+        document.querySelectorAll('#desktop-nav a, #mobile-menu a').forEach(function (a) {
+          if (a.getAttribute('href') === '#' + pageId) a.classList.add('active');
+          else a.classList.remove('active');
+        });
+
+        var ownerName = (state && state.profile && state.profile.name) ? state.profile.name : 'Tanmoy Chandra Datta';
+        document.title = PAGE_TITLES[pageId]
+          ? (PAGE_TITLES[pageId] + ' | ' + ownerName)
+          : (ownerName + ' | Academic Portfolio');
+
+        var mMenu = document.getElementById('mobile-menu');
+        if (mMenu) mMenu.classList.add('hidden');
+
+        if (updateHash) {
+          var desiredHash = '#' + pageId;
+          if (window.location.hash !== desiredHash) {
+            window.location.hash = desiredHash;
           }
-          links.forEach(function (a) {
-            if (a.getAttribute('href') === '#' + activeId) a.classList.add('active'); else a.classList.remove('active');
-          });
-        }, { passive: true });
+        }
+        scrollToTopInstant();
+      }
+
+      function initPageRouter() {
+        document.addEventListener('click', function (e) {
+          var link = e.target.closest('a[href^="#"]');
+          if (!link) return;
+          var href = link.getAttribute('href');
+          if (!href || href === '#') return;
+          var target = resolvePageFromHash(href);
+          if (!target) return;
+          e.preventDefault();
+          showPage(target, true);
+        });
       }
 
       // =====================================================================
@@ -2721,14 +3620,19 @@
         document.getElementById('footer-copy').addEventListener('dblclick', requestEditModeToggle);
 
         window.addEventListener('hashchange', function () {
-          if (window.location.hash === '#edit' && !isEditMode) {
-            requestEditModeToggle();
+          if (window.location.hash === '#edit') {
+            if (!isEditMode) requestEditModeToggle();
+            return;
           }
+          var next = resolvePageFromHash(window.location.hash);
+          if (next && next !== activePage) showPage(next, false);
         });
 
         state = loadState();
-        initScrollSpy();
+        initPageRouter();
+        var initialPage = resolvePageFromHash(window.location.hash) || 'about';
         setEditMode(false);
+        showPage(initialPage, false);
         if (window.location.hash === '#edit') {
           requestEditModeToggle();
         }
