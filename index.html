@@ -1061,7 +1061,7 @@
         <span id="nav-initials" class="brand-mark">TD</span>
         <span>
           <span id="nav-brand-name" class="brand-text-main">Tanmoy Chandra Datta</span>
-          <span class="brand-text-sub">EEE &amp; Biomedical AI Researcher • JUST</span>
+          <span class="brand-text-sub">Academic Portfolio</span>
         </span>
       </a>
 
@@ -1585,7 +1585,7 @@
                 editBtn('edit-profile', '', 'Edit Profile') +
               '</div>' +
               '<h1 class="hero-name">' + esc(p.name) + '</h1>' +
-              '<p class="hero-role">' + esc(p.role) + '</p>' +
+              '<p class="hero-role">' + esc(p.role).replace(/\s*\|\|\s*/g, '<br>') + '</p>' +
               '<div class="hero-bio"><p>' + formatRich(p.bioP1) + '</p><p>' + formatRich(p.bioP2) + '</p></div>' +
               '<div class="cta-row">' +
                 '<a href="#publications" class="btn btn-primary">' + ICONS.bookOpen + '<span>Explore Publications</span></a>' +
