@@ -2,7 +2,7 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>News &amp; Updates | Tanmoy Chandra Datta</title>
+  <title>Tanmoy Chandra Datta | Academic Portfolio</title>
   <meta name="author" content="Tanmoy Chandra Datta">
   <meta name="description" content="Official academic portfolio of Tanmoy Chandra Datta, M.Sc. researcher in EEE at JUST and Graduate Research Assistant at MyoNeuro Intelligence Lab (MNIL).">
   <link rel="canonical" href="https://tanmoy-eeejust.github.io/tanmoychandradatta-portfolio/">
@@ -1263,6 +1263,110 @@
       .editor-toolbar, .floating-edit-btn, .site-header, .filter-bar, .edit-controls, .toast { display: none !important; }
       body { background: #fff; color: #000; }
     }
+    /* =====================================================================
+       OWNER-ONLY PRIVATE VISITOR ANALYTICS MODAL
+       ===================================================================== */
+    .modal-box.analytics-modal-box { max-width: 860px; width: 100%; }
+    .analytics-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .analytics-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .analytics-kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+    }
+    .analytics-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .analytics-kpi-lbl {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+    .analytics-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .analytics-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .analytics-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .analytics-panel h4 {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .analytics-bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .analytics-bar-row { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+    .analytics-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+    .analytics-bar-meta strong { color: var(--text); }
+    .analytics-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .analytics-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-bright);
+      transition: width 0.25s ease;
+    }
+    .analytics-bar-fill.fill-emerald { background: var(--emerald); }
+    .analytics-bar-fill.fill-amber { background: var(--amber); }
+    .analytics-bar-fill.fill-purple { background: var(--purple); }
+    .analytics-trend {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 110px;
+      padding: 8px 4px 2px;
+      overflow-x: auto;
+    }
+    .analytics-trend-col {
+      flex: 1 0 18px;
+      max-width: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      height: 100%;
+    }
+    .analytics-trend-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+    }
+    .analytics-trend-lbl {
+      font-size: 10px;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1277,6 +1381,7 @@
       <div class="toolbar-actions">
         <button id="tb-profile" type="button" class="tb-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"></path></svg><span>Edit Profile &amp; Photo</span></button>
         <button id="tb-links" type="button" class="tb-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>Manage Social Links</span></button>
+        <button id="tb-analytics" type="button" class="tb-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Visitor Analytics</span></button>
         <button id="tb-reset" type="button" class="tb-btn tb-btn-warn">Reset Unsaved</button>
         <button id="tb-publish" type="button" class="tb-btn tb-btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m16 16-4-4-4 4"></path></svg><span>Publish Live to GitHub</span></button>
         <button id="tb-done" type="button" class="tb-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Exit Edit Mode</span></button>
@@ -1389,7 +1494,7 @@
   <script id="portfolio-saved-data" type="application/json">
 {
   "publishedMode": true,
-  "lastPublishedAt": 1797619723219,
+  "lastPublishedAt": 1797672291531,
   "profile": {
     "name": "Tanmoy Chandra Datta",
     "brand": "Tanmoy Chandra Datta",
@@ -2177,6 +2282,10 @@
       var TOKEN_KEY = 'tcd_portfolio_gh_token';
       var DRAFT_KEY = 'tcd_portfolio_v6_draft';
       var THEME_KEY = 'tcd_portfolio_v6_theme';
+      var ANALYTICS_KEY_STORAGE = 'tcd_portfolio_analytics_key';
+      var ANALYTICS_SKIP_KEY = 'tcd_portfolio_skip_track';
+      var lastTrackedPage = '';
+      var lastTrackedAt = 0;
 
       var DEFAULT_DATA = null;
       var state = null;
@@ -2230,7 +2339,9 @@
         download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
         uploadCloud: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>',
         lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
-        link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+        link: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        barChart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        refresh: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>'
       };
 
       // AUTHENTIC ALWAYS-COLORED SOCIAL & ACADEMIC BRAND LOGOS
@@ -2470,10 +2581,350 @@
         }
       }
 
+      // =====================================================================
+      // PRIVATE VISITOR ANALYTICS (TRACKER + OWNER-ONLY VIEWER)
+      // =====================================================================
+      function ensureAnalyticsDefaults(obj) {
+        if (!obj.analytics || typeof obj.analytics !== 'object') {
+          obj.analytics = { endpointUrl: '' };
+        }
+        if (typeof obj.analytics.endpointUrl !== 'string') {
+          obj.analytics.endpointUrl = '';
+        }
+      }
+
+      function getStoredAnalyticsKey() {
+        try {
+          var s = window.sessionStorage.getItem(ANALYTICS_KEY_STORAGE);
+          if (s) return s;
+        } catch (e) {}
+        return safeGet(ANALYTICS_KEY_STORAGE) || '';
+      }
+
+      function saveAnalyticsKey(key, remember) {
+        clearStoredAnalyticsKey();
+        try {
+          if (remember) window.localStorage.setItem(ANALYTICS_KEY_STORAGE, key);
+          else window.sessionStorage.setItem(ANALYTICS_KEY_STORAGE, key);
+        } catch (e) {}
+      }
+
+      function clearStoredAnalyticsKey() {
+        try { window.sessionStorage.removeItem(ANALYTICS_KEY_STORAGE); } catch (e) {}
+        safeRemove(ANALYTICS_KEY_STORAGE);
+      }
+
+      function detectDeviceInfo() {
+        var ua = navigator.userAgent || '';
+        var touchMac = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+        var device = 'Desktop';
+        if (/iPad|Tablet/i.test(ua) || touchMac || (/Android/i.test(ua) && !/Mobile/i.test(ua))) {
+          device = 'Tablet';
+        } else if (/Mobi|iPhone|iPod|Android|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua)) {
+          device = 'Mobile';
+        }
+
+        var os = 'Other';
+        if (/Windows NT/i.test(ua)) os = 'Windows';
+        else if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua) || touchMac) os = 'iOS';
+        else if (/Mac OS X/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        var browser = 'Other';
+        if (/Edg\//i.test(ua)) browser = 'Edge';
+        else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+        else if (/Chrome\/|CriOS/i.test(ua)) browser = 'Chrome';
+        else if (/Firefox\/|FxiOS/i.test(ua)) browser = 'Firefox';
+        else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+        var referrer = 'Direct';
+        try {
+          if (document.referrer) {
+            var host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+            if (host && host !== window.location.hostname.toLowerCase()) {
+              if (host.indexOf('scholar.google') !== -1) referrer = 'Google Scholar';
+              else if (host.indexOf('google.') !== -1) referrer = 'Google';
+              else if (host.indexOf('linkedin.') !== -1 || host === 'lnkd.in') referrer = 'LinkedIn';
+              else if (host.indexOf('researchgate.') !== -1) referrer = 'ResearchGate';
+              else if (host.indexOf('github.') !== -1) referrer = 'GitHub';
+              else if (host.indexOf('facebook.') !== -1 || host === 'fb.com') referrer = 'Facebook';
+              else if (host === 't.co' || host.indexOf('twitter.') !== -1 || host === 'x.com') referrer = 'X / Twitter';
+              else referrer = host.slice(0, 36);
+            }
+          }
+        } catch (e) {}
+
+        return { device: device, os: os, browser: browser, referrer: referrer };
+      }
+
+      function trackPageView(pageId) {
+        if (!state || !state.analytics || !state.analytics.endpointUrl) return;
+        if (window.location.protocol === 'file:') return;
+        if (window.location.hash === '#edit') return;
+        // Never count owner's own visits
+        if (isEditMode || getStoredToken() || safeGet(ANALYTICS_SKIP_KEY) === '1') return;
+
+        var now = Date.now();
+        if (pageId === lastTrackedPage && (now - lastTrackedAt) < 3000) return;
+        lastTrackedPage = pageId;
+        lastTrackedAt = now;
+
+        var base = state.analytics.endpointUrl.trim().replace(/\/+$/, '');
+        if (!/^https:\/\//i.test(base)) return;
+
+        var info = detectDeviceInfo();
+        var payload = JSON.stringify({
+          page: pageId,
+          device: info.device,
+          os: info.os,
+          browser: info.browser,
+          referrer: info.referrer
+        });
+
+        try {
+          fetch(base + '/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: payload,
+            keepalive: true,
+            mode: 'cors'
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      function countryLabel(code) {
+        var cc = String(code || 'XX').toUpperCase();
+        if (cc === 'T1') return 'Tor Network';
+        if (cc === 'XX' || !/^[A-Z]{2}$/.test(cc)) return 'Unknown';
+        var flag = '';
+        try {
+          flag = String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1)) + ' ';
+        } catch (e) {}
+        var name = cc;
+        try {
+          if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+            name = new Intl.DisplayNames(['en'], { type: 'region' }).of(cc) || cc;
+          }
+        } catch (e) {}
+        return flag + name;
+      }
+
+      function topKey(obj) {
+        var best = '—', max = 0;
+        Object.keys(obj || {}).forEach(function (k) {
+          if (Number(obj[k]) > max) { max = Number(obj[k]); best = k; }
+        });
+        return best;
+      }
+
+      function renderBarList(obj, labelFn, fillCls) {
+        var entries = Object.keys(obj || {})
+          .map(function (k) { return [k, Number(obj[k]) || 0]; })
+          .sort(function (a, b) { return b[1] - a[1]; });
+        if (!entries.length) {
+          return '<p style="font-size:12.5px; color:var(--text-subtle);">No data recorded yet.</p>';
+        }
+        var total = entries.reduce(function (s, x) { return s + x[1]; }, 0) || 1;
+        return '<div class="analytics-bar-list">' + entries.slice(0, 10).map(function (pair) {
+          var pct = Math.round((pair[1] / total) * 100);
+          var lbl = labelFn ? labelFn(pair[0]) : pair[0];
+          return '<div class="analytics-bar-row">' +
+            '<div class="analytics-bar-meta"><span>' + esc(lbl) + '</span><span><strong>' + pair[1] + '</strong> (' + pct + '%)</span></div>' +
+            '<div class="analytics-bar-track"><div class="analytics-bar-fill ' + (fillCls || '') + '" style="width:' + Math.max(pct, 2) + '%;"></div></div>' +
+          '</div>';
+        }).join('') + '</div>';
+      }
+
+      function openAnalyticsModal() {
+        if (!isEditMode) return; // Owner-only defense in depth
+        ensureAnalyticsDefaults(state);
+
+        var currentRange = '30d';
+        var pageLabels = {
+          about: 'Home', research: 'Research', education: 'Education & Experience',
+          publications: 'Publications', projects: 'Projects & Skills', honors: 'Honors & Service',
+          certificates: 'Certificates', references: 'References & Recs', news: 'News & Updates'
+        };
+
+        var body =
+          '<div class="alert-box alert-info">' +
+            '<strong>Private Owner Dashboard:</strong> Public visitors cannot see this panel or read any stats. Only your Worker URL (public write-only) is saved when you publish to GitHub; your <strong>ADMIN_KEY</strong> stays strictly in this browser.' +
+          '</div>' +
+          '<div class="field-row-2">' +
+            '<div class="field-group"><label for="an-endpoint">Cloudflare Worker URL (write-only public endpoint)</label>' +
+            '<input id="an-endpoint" type="url" class="field-input" placeholder="https://tcd-analytics.yourname.workers.dev" value="' + esc(state.analytics.endpointUrl) + '" /></div>' +
+            '<div class="field-group"><label for="an-key">Owner ADMIN_KEY (never saved in HTML)</label>' +
+            '<input id="an-key" type="password" autocomplete="off" class="field-input" placeholder="Enter Worker ADMIN_KEY" value="' + esc(getStoredAnalyticsKey()) + '" /></div>' +
+          '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">' +
+            '<div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--text-muted);">' +
+              '<label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input id="an-remember" type="checkbox" checked /><span>Remember key on this device</span></label>' +
+              '<label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input id="an-skip-self" type="checkbox"' + (safeGet(ANALYTICS_SKIP_KEY) === '1' ? ' checked' : '') + ' /><span>Pause tracking on this browser</span></label>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px;">' +
+              '<button id="an-save-url" type="button" class="btn-secondary-sm">Save URL Locally</button>' +
+              '<button id="an-load-btn" type="button" class="btn-add">' + ICONS.refresh + '<span>Load Stats</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="an-status" class="alert-box hidden"></div>' +
+          '<div class="filter-tabs" id="an-range-tabs">' +
+            '<button type="button" class="filter-tab" data-an-range="today">Today</button>' +
+            '<button type="button" class="filter-tab" data-an-range="7d">7 Days</button>' +
+            '<button type="button" class="filter-tab active" data-an-range="30d">30 Days</button>' +
+            '<button type="button" class="filter-tab" data-an-range="all">All Time</button>' +
+          '</div>' +
+          '<div id="an-dashboard" style="display:flex; flex-direction:column; gap:14px;">' +
+            '<div class="card" style="text-align:center; border-style:dashed; color:var(--text-subtle); padding:26px;">Enter your Worker URL and <strong>ADMIN_KEY</strong>, then click <strong>Load Stats</strong>.</div>' +
+          '</div>';
+
+        var footer =
+          '<button id="an-reset-btn" type="button" class="btn btn-danger" style="margin-right:auto;">Clear All Stats</button>' +
+          '<button id="an-close-btn" type="button" class="btn btn-outline">Close</button>';
+
+        openModal('Private Visitor Analytics (Owner Only)', body, null, footer);
+        modalBox.classList.add('analytics-modal-box');
+        document.getElementById('an-close-btn').onclick = closeModal;
+
+        var epInput = document.getElementById('an-endpoint');
+        var keyInput = document.getElementById('an-key');
+        var statusEl = document.getElementById('an-status');
+        var dashEl = document.getElementById('an-dashboard');
+
+        document.getElementById('an-skip-self').addEventListener('change', function (e) {
+          if (e.target.checked) safeSet(ANALYTICS_SKIP_KEY, '1');
+          else safeRemove(ANALYTICS_SKIP_KEY);
+          showToast(e.target.checked ? 'Tracking paused on this browser.' : 'Tracking resumed on this browser.');
+        });
+
+        function persistUrl() {
+          var cleanUrl = epInput.value.trim().replace(/\/+$/, '');
+          state.analytics.endpointUrl = cleanUrl;
+          saveDraft();
+          return cleanUrl;
+        }
+
+        document.getElementById('an-save-url').onclick = function () {
+          var u = persistUrl();
+          showToast(u ? 'Endpoint URL saved! Click Publish Live to start tracking visitors.' : 'Endpoint URL cleared.');
+        };
+
+        function loadStats(range) {
+          currentRange = range || currentRange;
+          var base = persistUrl();
+          var key = keyInput.value.trim();
+          var remember = document.getElementById('an-remember').checked;
+
+          if (!base || !/^https:\/\//i.test(base)) {
+            statusEl.className = 'alert-box alert-error';
+            statusEl.textContent = 'Please enter a valid https:// Cloudflare Worker URL.';
+            statusEl.classList.remove('hidden');
+            return;
+          }
+          if (!key) {
+            statusEl.className = 'alert-box alert-error';
+            statusEl.textContent = 'Please enter your Worker ADMIN_KEY.';
+            statusEl.classList.remove('hidden');
+            return;
+          }
+
+          saveAnalyticsKey(key, remember);
+          statusEl.className = 'alert-box alert-info';
+          statusEl.innerHTML = '<span class="spinner" style="vertical-align:middle; margin-right:6px;"></span>Loading private analytics...';
+          statusEl.classList.remove('hidden');
+
+          fetch(base + '/stats?range=' + encodeURIComponent(currentRange), {
+            headers: { 'Authorization': 'Bearer ' + key },
+            cache: 'no-store'
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (res.status === 401) throw new Error('Invalid ADMIN_KEY (401 Unauthorized).');
+                if (!res.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+                return data;
+              });
+            })
+            .then(function (data) {
+              statusEl.classList.add('hidden');
+              var t = data.totals || {};
+              var daily = data.daily || [];
+              var maxV = Math.max.apply(null, daily.map(function (d) { return d.views; }).concat([1]));
+
+              var trendHtml = daily.length
+                ? '<div class="analytics-trend">' + daily.slice(-14).map(function (d) {
+                    var h = Math.max(Math.round((d.views / maxV) * 100), 5);
+                    return '<div class="analytics-trend-col" title="' + esc(d.date + ': ' + d.views + ' views, ' + d.uniques + ' unique') + '">' +
+                      '<div class="analytics-trend-bar" style="height:' + h + '%;"></div>' +
+                      '<span class="analytics-trend-lbl">' + esc(d.date.slice(5)) + '</span>' +
+                    '</div>';
+                  }).join('') + '</div>'
+                : '<p style="font-size:12.5px; color:var(--text-subtle);">No daily trend data yet.</p>';
+
+              dashEl.innerHTML =
+                '<div class="analytics-kpi-grid">' +
+                  '<div class="analytics-kpi"><div class="analytics-kpi-val">' + (t.views || 0) + '</div><div class="analytics-kpi-lbl">Total Page Views</div></div>' +
+                  '<div class="analytics-kpi"><div class="analytics-kpi-val">' + (t.dailyUniqueSum || 0) + '</div><div class="analytics-kpi-lbl">Unique Visits (Daily Sum)</div></div>' +
+                  '<div class="analytics-kpi"><div class="analytics-kpi-val">' + (t.countriesCount || 0) + '</div><div class="analytics-kpi-lbl">Countries Reached</div></div>' +
+                  '<div class="analytics-kpi"><div class="analytics-kpi-val">' + esc(topKey(data.devices)) + '</div><div class="analytics-kpi-lbl">Top Device</div></div>' +
+                '</div>' +
+                '<div class="analytics-panel"><h4>Recent Daily Views (Today: ' + (t.todayViews || 0) + ' views / ' + (t.todayUniques || 0) + ' unique)</h4>' + trendHtml + '</div>' +
+                '<div class="analytics-grid-2">' +
+                  '<div class="analytics-panel"><h4>Countries</h4>' + renderBarList(data.countries, countryLabel, '') + '</div>' +
+                  '<div class="analytics-panel"><h4>Devices</h4>' + renderBarList(data.devices, null, 'fill-emerald') + '</div>' +
+                  '<div class="analytics-panel"><h4>Page Views by Section</h4>' + renderBarList(data.pages, function (p) { return pageLabels[p] || p; }, 'fill-purple') + '</div>' +
+                  '<div class="analytics-panel"><h4>Browsers</h4>' + renderBarList(data.browsers, null, 'fill-amber') + '</div>' +
+                  '<div class="analytics-panel"><h4>Operating Systems</h4>' + renderBarList(data.os, null, '') + '</div>' +
+                  '<div class="analytics-panel"><h4>Referrers / Sources</h4>' + renderBarList(data.referrers, null, 'fill-emerald') + '</div>' +
+                '</div>';
+            })
+            .catch(function (err) {
+              statusEl.className = 'alert-box alert-error';
+              statusEl.textContent = err && err.message ? err.message : 'Failed to load stats.';
+              statusEl.classList.remove('hidden');
+            });
+        }
+
+        document.getElementById('an-load-btn').onclick = function () { loadStats(currentRange); };
+        document.getElementById('an-range-tabs').querySelectorAll('[data-an-range]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.getElementById('an-range-tabs').querySelectorAll('[data-an-range]').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            loadStats(btn.getAttribute('data-an-range'));
+          });
+        });
+
+        document.getElementById('an-reset-btn').onclick = function () {
+          var base = persistUrl();
+          var key = keyInput.value.trim();
+          if (!base || !key) {
+            showToast('Enter Worker URL and ADMIN_KEY first.');
+            return;
+          }
+          if (!window.confirm('Delete ALL stored visitor statistics permanently?')) return;
+          fetch(base + '/stats', {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + key },
+            cache: 'no-store'
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error('Delete failed (HTTP ' + r.status + ')');
+              showToast('All visitor stats cleared.');
+              loadStats(currentRange);
+            })
+            .catch(function (e) { showToast(e.message || 'Could not clear stats.'); });
+        };
+
+        // Auto-load right away if both URL and ADMIN_KEY are already stored
+        if (state.analytics.endpointUrl && getStoredAnalyticsKey()) {
+          loadStats(currentRange);
+        }
+      }
+
       function loadState() {
         var rawEl = document.getElementById('portfolio-saved-data');
         DEFAULT_DATA = JSON.parse(rawEl.textContent);
         ensureCertDefaults(DEFAULT_DATA);
+        ensureAnalyticsDefaults(DEFAULT_DATA);
 
         var draft = safeGet(DRAFT_KEY);
         if (draft) {
@@ -2483,6 +2934,7 @@
             var fileTs = Number(DEFAULT_DATA.lastPublishedAt || 0);
             if (parsed && parsed.profile && Array.isArray(parsed.publications) && draftTs >= fileTs) {
               ensureCertDefaults(parsed);
+              ensureAnalyticsDefaults(parsed);
               return parsed;
             }
           } catch (e) {}
@@ -3137,6 +3589,7 @@
       function closeModal() {
         modalBackdrop.classList.add('hidden');
         modalBox.classList.remove('lightbox-box');
+        modalBox.classList.remove('analytics-modal-box');
         modalTitle.innerHTML = '';
         modalBody.innerHTML = '';
         modalFooter.innerHTML = '';
@@ -3150,6 +3603,7 @@
 
       function openModal(title, bodyHtml, onSave, customFooter) {
         modalBox.classList.remove('lightbox-box');
+        modalBox.classList.remove('analytics-modal-box');
         modalTitle.textContent = title;
         modalBody.innerHTML = bodyHtml;
         if (customFooter) {
@@ -3599,7 +4053,10 @@
           if (el) el.innerHTML = '';
         });
         var mBox = clone.querySelector('#modal-box');
-        if (mBox) mBox.classList.remove('lightbox-box');
+        if (mBox) {
+          mBox.classList.remove('lightbox-box');
+          mBox.classList.remove('analytics-modal-box');
+        }
         var hdr = clone.querySelector('#site-header');
         if (hdr) hdr.style.top = '0px';
 
@@ -3700,6 +4157,10 @@
             // Defense-in-depth: never allow a token string to appear inside exported HTML
             if (html.indexOf(token) !== -1) {
               throw { status: 0, message: 'Security error: aborted publish because token pattern was detected in output.' };
+            }
+            var aKeyCheck = getStoredAnalyticsKey();
+            if (aKeyCheck && html.indexOf(aKeyCheck) !== -1) {
+              throw { status: 0, message: 'Security error: aborted publish because analytics key was detected in output.' };
             }
 
             statusEl.innerHTML = 'Fetching latest repository SHA and uploading updated <strong>' + esc(GH_PATH) + '</strong>...';
@@ -3844,6 +4305,7 @@
           safeRemove(DRAFT_KEY);
           pendingCertImages = {};
           state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          ensureAnalyticsDefaults(state);
           closeModal();
           renderAll();
           showToast('Local draft reset to published version.');
@@ -4197,6 +4659,7 @@
           }
         }
         scrollToTopInstant();
+        trackPageView(pageId);
       }
 
       function initPageRouter() {
@@ -4221,6 +4684,7 @@
         document.getElementById('floating-edit-btn').innerHTML = ICONS.pencil + '<span>Edit Site</span>';
         document.getElementById('tb-profile').innerHTML = ICONS.image + '<span>Edit Profile &amp; Photo</span>';
         document.getElementById('tb-links').innerHTML = ICONS.link + '<span>Manage Social Links</span>';
+        document.getElementById('tb-analytics').innerHTML = ICONS.barChart + '<span>Visitor Analytics</span>';
         document.getElementById('tb-publish').innerHTML = ICONS.uploadCloud + '<span>Publish Live to GitHub</span>';
         document.getElementById('tb-done').innerHTML = ICONS.check + '<span>Exit Edit Mode</span>';
         document.getElementById('tb-logout').innerHTML = ICONS.lock + '<span>Lock &amp; Logout</span>';
@@ -4245,6 +4709,7 @@
         document.getElementById('floating-edit-btn').addEventListener('click', requestEditModeToggle);
         document.getElementById('tb-profile').addEventListener('click', openProfileModal);
         document.getElementById('tb-links').addEventListener('click', openSocialModal);
+        document.getElementById('tb-analytics').addEventListener('click', openAnalyticsModal);
         document.getElementById('tb-publish').addEventListener('click', openPublishModal);
         document.getElementById('tb-done').addEventListener('click', function () {
           setEditMode(false);
@@ -4252,6 +4717,7 @@
         });
         document.getElementById('tb-logout').addEventListener('click', function () {
           clearStoredToken();
+          clearStoredAnalyticsKey();
           setEditMode(false);
           stripEditHash();
           showToast('Logged out & locked.');
